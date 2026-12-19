@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>URL Shortener</h1>
+    <input type="password" id="secret" placeholder="Admin Secret">
+  </header>
+  <main>
+    <section>
+      <h2>Shorten a URL</h2>
+      <form id="shorten-form">
+        <input type="url" id="original-url" placeholder="https://example.com" required>
+        <input type="text" id="custom-alias" placeholder="Custom alias (optional)">
+        <input type="number" id="expiry" placeholder="Expires in minutes (optional)" min="1">
+        <button type="submit">Shorten</button>
+      </form>
+      <div id="result"></div>
+    </section>
+    <section>
+      <h2>Analytics</h2>
+      <button id="refresh" type="button">Refresh Table</button>
+      <table>
+        <thead>
+          <tr><th>Short Code</th><th>Target URL</th><th>Clicks</th><th>Status</th><th>Expires</th></tr>
+        </thead>
+        <tbody id="links-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
